@@ -9,3 +9,30 @@
   height: 200px;
   width: 200px;
 }
+
+/* Styles for Module Cards */
+.moduleCard {
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  margin-bottom: 2rem; /* Add some space between rows */
+}
+
+/* Add a subtle border to the card itself and adjust hover shadow */
+.moduleCard .card {
+  border: 1px solid var(--ifm-color-primary-lightest); /* Subtle border from primary palette */
+  transition: border-color 0.3s ease-in-out;
+}
+
+.moduleCard:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 20px rgba(var(--ifm-color-primary-rgb), 0.3); /* Use primary color for glow */
+}
+
+/* Styles for Module Card Button */
+.moduleCardButton {
+  transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.moduleCardButton:hover {
+  background-color: var(--ifm-color-primary-dark); /* Darker shade of primary */
+  box-shadow: 0 4px 8px rgba(var(--ifm-color-primary-rgb), 0.3); /* Subtle glow */
+}

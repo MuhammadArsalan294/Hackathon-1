@@ -21,3 +21,19 @@
   align-items: center;
   justify-content: center;
 }
+
+/* Hero Title Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroBanner .hero__title {
+  animation: fadeInUp 1s ease-out forwards;
+}

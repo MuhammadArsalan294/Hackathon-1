@@ -7,6 +7,33 @@ import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
+import sidebars from '../../sidebars'; // Import sidebars
+
+interface ModuleCardData {
+  title: string;
+  description: string;
+  path: string;
+}
+
+// Helper function to extract module data from sidebars
+function extractModuleData(): ModuleCardData[] {
+  const modules: ModuleCardData[] = [];
+  const tutorialSidebar = sidebars.tutorialSidebar;
+
+  if (Array.isArray(tutorialSidebar)) {
+    tutorialSidebar.forEach((item) => {
+      if (item.type === 'category' && item.link && item.link.type === 'generated-index') {
+        modules.push({
+          title: item.label,
+          description: item.link.description || '',
+          path: `/docs${item.link.slug}`, // Docusaurus docs prefix
+        });
+      }
+    });
+  }
+  return modules.slice(0, 4); // Ensure only the first 4 modules are returned
+}
+
 
 function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();
@@ -31,13 +58,15 @@ function HomepageHeader() {
 
 export default function Home(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
+  const moduleData = extractModuleData(); // Extract module data
+
   return (
     <Layout
       title={`Hello from ${siteConfig.title}`}
       description="Description will go into a meta tag in <head />">
       <HomepageHeader />
       <main>
-        <HomepageFeatures />
+        <HomepageFeatures moduleData={moduleData} /> {/* Pass moduleData as prop */}
       </main>
     </Layout>
   );
